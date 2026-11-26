@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradeCalc | Calculadora de médias</title>
+  <meta name="description" content="Calcule médias escolares com pesos por disciplina, veja se foi aprovado e quanto precisa tirar na prova final.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div><h1 class="marca">Grade<b>Calc</b></h1><p>Suas médias, aprovações e quanto falta em cada matéria.</p></div>
+    <button class="btn claro" id="abrir-regras">⚙️ Regras da escola</button>
+  </header>
+
+  <section class="resumo" id="resumo" aria-live="polite"></section>
+
+  <main class="disciplinas" id="disciplinas"></main>
+
+  <div class="add-disc">
+    <form id="form-disc" autocomplete="off">
+      <label class="sr" for="nova-disc">Nova disciplina</label>
+      <input id="nova-disc" placeholder="Nome da disciplina (ex.: Física)" maxlength="40" required>
+      <button class="btn">+ Adicionar disciplina</button>
+    </form>
+  </div>
+
+  <dialog id="dlg-regras" aria-labelledby="dr-titulo">
+    <form method="dialog" class="form">
+      <div class="form__topo"><h2 id="dr-titulo">Regras da escola</h2><button class="fechar" value="cancelar" formnovalidate aria-label="Fechar">×</button></div>
+      <div class="g2">
+        <label>Nota máxima<input type="number" id="r-max" min="1" max="100" step="1"></label>
+        <label>Média para aprovar direto<input type="number" id="r-min" min="0" max="100" step="0.1"></label>
+        <label>Média final mínima (com prova final)<input type="number" id="r-minfinal" min="0" max="100" step="0.1"></label>
+        <label>Peso da média na prova final (%)<input type="number" id="r-peso" min="0" max="90" step="5"></label>
+      </div>
+      <p class="nota" id="r-explica"></p>
+      <div class="presets"><span>Modelos:</span><button type="button" data-preset="0">Média 7, final 5</button><button type="button" data-preset="1">Média 6, final 5</button><button type="button" data-preset="2">Média 5 (sem final)</button><button type="button" data-preset="3">Nota até 100</button></div>
+      <div class="form__rodape"><span></span><button class="btn claro" value="cancelar" formnovalidate>Cancelar</button><button class="btn" value="salvar">Salvar</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
